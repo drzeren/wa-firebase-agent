@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Bu projede Baileys worker ve Cloud Functions Firebase Admin SDK ile erişir
+    // (Admin SDK kuralları atlar). İstemci tarafından doğrudan erişimi kapatıp
+    // yalnızca owner custom claim'i olan doğrulanmış hesaba izin veriyoruz.
+    function isOwner() {
+      return request.auth != null && request.auth.token.owner == true;
+    }
+
+    // Oturum anahtarları (wa_agent_auth_keys) hiçbir istemciye ASLA açılmaz.
+    match /wa_agent_auth_keys/{docId} {
+      allow read, write: if false;
+    }
+
+    // Diğer tüm koleksiyonlar sadece owner yetkisine açıktır.
+    match /{collection}/{docId} {
+      allow read, write: if isOwner();
+    }
+  }
+}

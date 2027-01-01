@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WhatsApp Kişisel Ajan — Firebase Yönetim Paneli</title>
+    <meta
+      name="description"
+      content="Kişisel WhatsApp hesabınızı dinleyen, mesajları ve ses kayıtlarını Firebase Firestore'da arşivleyen, Gemini AI destekli ve zamanlanmış hatırlatma gönderebilen ajan paneli."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">WA</div>
+          <div>
+            <div class="brand-title">WhatsApp Ajan</div>
+            <div class="brand-sub">Firebase · Gemini AI</div>
+          </div>
+        </div>
+
+        <div class="conn-card" id="sidebar-conn">
+          <span class="status-dot" id="conn-dot"></span>
+          <div class="conn-meta">
+            <strong id="conn-label">Bağlanıyor...</strong>
+            <span id="conn-sub">Durum kontrol ediliyor</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Ana menü">
+          <button class="nav-item active" data-view="overview" id="nav-overview">
+            <span>Genel Bakış</span>
+          </button>
+          <button class="nav-item" data-view="chats" id="nav-chats">
+            <span>Sohbetler & Arşiv</span>
+            <span class="nav-badge" id="badge-messages">0</span>
+          </button>
+          <button class="nav-item" data-view="reminders" id="nav-reminders">
+            <span>Hatırlatmalar</span>
+            <span class="nav-badge accent" id="badge-reminders">0</span>
+          </button>
+          <button class="nav-item" data-view="transcripts" id="nav-transcripts">
+            <span>Sesli Transkriptler</span>
+          </button>
+          <button class="nav-item" data-view="summaries" id="nav-summaries">
+            <span>AI Özet & Soru</span>
+          </button>
+          <button class="nav-item" data-view="tasks" id="nav-tasks">
+            <span>Görevler</span>
+            <span class="nav-badge" id="badge-tasks">0</span>
+          </button>
+          <button class="nav-item" data-view="alerts" id="nav-alerts">
+            <span>Uyarılar & Kurallar</span>
+            <span class="nav-badge warn" id="badge-alerts">0</span>
+          </button>
+          <button class="nav-item" data-view="media" id="nav-media">
+            <span>Medya Arşivi</span>
+          </button>
+          <button class="nav-item" data-view="settings" id="nav-settings">
+            <span>Gizlilik & Ayarlar</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn ghost full" id="btn-theme-toggle" type="button">Koyu Tema</button>
+          <button class="btn ghost full" id="btn-pause-toggle" type="button">Ajanı Duraklat</button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Menü">☰</button>
+            <div>
+              <h1 id="page-title">Genel Bakış</h1>
+              <p id="page-subtitle" class="muted">Anlık dinleme durumu, özetler ve yaklaşan hatırlatmalar</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <span class="chip" id="chip-store">Depo: Yerel</span>
+            <span class="chip" id="chip-gemini">Gemini: Bekleniyor</span>
+            <button class="btn primary" id="btn-quick-summary" type="button">Özet Oluştur</button>
+          </div>
+        </header>
+
+        <main class="content" id="view-root"></main>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <script src="./firebase-client-config.js"></script>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

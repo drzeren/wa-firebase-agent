@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-tests/
+auth/
+data/
+.env
+service-account.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+functions/node_modules/
+functions/lib/
+*.log
+.DS_Store

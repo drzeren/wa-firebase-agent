@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-tests
+auth
+data
+.env
+service-account.json
+functions
+*.log

@@ -1,0 +1,13 @@
+services:
+  wa-firebase-agent:
+    build: .
+    container_name: wa-firebase-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-3000}:8080"
+    volumes:
+      - ./auth:/app/auth
+      - ./data:/app/data
+      - ./service-account.json:/app/service-account.json:ro
